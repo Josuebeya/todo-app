@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyTasks - Gestion des tâches</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- BARRE LATÉRALE -->
+        <aside class="sidebar">
+
+            <h2 class="logo">MyTasks.</h2>
+
+            <nav>
+                <a href="#" class="active">Dashboard</a>
+                <a href="#">Toutes les tâches</a>
+                <a href="#">À faire</a>
+                <a href="#">Terminées</a>
+                <a href="#">Catégories</a>
+                <a href="#">Paramètres</a>
+            </nav>
+
+        </aside>
+
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- EN-TÊTE -->
+            <header class="header">
+
+                <div>
+                    <h1>Tableau de bord</h1>
+                    <p>Bienvenue sur MyTasks</p>
+                </div>
+
+                <button id="addTaskBtn" class="add-task-btn">
+                    + Ajouter une tâche
+                </button>
+
+            </header>
+
+
+            <!-- STATISTIQUES -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h3>Total des tâches</h3>
+                    <p id="totalTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tâches terminées</h3>
+                    <p id="completedTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tâches à faire</h3>
+                    <p id="pendingTasks">0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Tâches en retard</h3>
+                    <p id="lateTasks">0</p>
+                </div>
+
+            </section>
+
+
+            <!-- LISTE DES TÂCHES -->
+            <section class="tasks-section">
+
+                <div class="section-header">
+
+                    <h2>Mes tâches récentes</h2>
+
+                    <input
+                        type="search"
+                        id="searchTask"
+                        placeholder="Rechercher une tâche..."
+                    >
+
+                </div>
+
+                <div id="tasksList">
+
+                    <p class="empty-message">
+                        Aucune tâche pour le moment.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- FORMULAIRE D'AJOUT -->
+            <dialog id="taskDialog">
+
+                <h2>Ajouter une nouvelle tâche</h2>
+
+                <form id="taskForm">
+
+                    <label for="taskTitle">
+                        Titre de la tâche
+                    </label>
+
+                    <input
+                        type="text"
+                        id="taskTitle"
+                        placeholder="Ex : Étudier JavaScript"
+                        required
+                    >
+
+
+                    <label for="taskDescription">
+                        Description
+                    </label>
+
+                    <textarea
+                        id="taskDescription"
+                        placeholder="Décrivez votre tâche..."
+                    ></textarea>
+
+
+                    <label for="taskCategory">
+                        Catégorie
+                    </label>
+
+                    <select id="taskCategory">
+
+                        <option value="Travail">Travail</option>
+                        <option value="Études">Études</option>
+                        <option value="Personnel">Personnel</option>
+                        <option value="Sport">Sport</option>
+                        <option value="Autre">Autre</option>
+
+                    </select>
+
+
+                    <label for="taskPriority">
+                        Priorité
+                    </label>
+
+                    <select id="taskPriority">
+
+                        <option value="Basse">Basse</option>
+                        <option value="Moyenne">Moyenne</option>
+                        <option value="Élevée">Élevée</option>
+
+                    </select>
+
+
+                    <label for="taskDueDate">
+                        Date limite
+                    </label>
+
+                    <input
+                        type="date"
+                        id="taskDueDate"
+                    >
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="button"
+                            id="closeTaskDialog"
+                        >
+                            Annuler
+                        </button>
+
+                        <button type="submit">
+                            Enregistrer la tâche
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </dialog>
+
+        </main>
+
+    </div>
+
+
+    <!-- CONNEXION JAVASCRIPT -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
